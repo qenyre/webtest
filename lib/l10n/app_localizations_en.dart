@@ -16,10 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appSubtitle => 'Collection of supplications';
 
   @override
-  String get navHome => 'Home';
+  String get navContents => 'Contents';
 
   @override
-  String get navSearch => 'Search';
+  String get contentsTitle => 'Contents';
 
   @override
   String get navFavorites => 'Favorites';
@@ -28,13 +28,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSettings => 'Settings';
 
   @override
-  String get sectionsTitle => 'Sections';
-
-  @override
   String get allDuas => 'All supplications';
-
-  @override
-  String get duaOfTheDay => 'Supplication of the day';
 
   @override
   String get continueReading => 'Continue reading';
@@ -129,9 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translationFontSize => 'Translation text size';
 
   @override
-  String get showTransliteration => 'Show transliteration';
-
-  @override
   String get keepScreenOn => 'Keep screen awake while reading';
 
   @override
@@ -175,20 +166,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionPause => 'Pause';
 
   @override
-  String get labelArabic => 'Arabic text';
-
-  @override
-  String get labelTransliteration => 'Transliteration';
-
-  @override
-  String get labelTranslation => 'Translation';
-
-  @override
   String get labelSource => 'Source';
 
   @override
   String duaNumber(int number) {
     return 'No. $number';
+  }
+
+  @override
+  String get tabArabic => 'Arabic';
+
+  @override
+  String get readerNext => 'Next';
+
+  @override
+  String get readerPrevious => 'Previous';
+
+  @override
+  String readerPosition(int position, int total) {
+    return '$position / $total';
   }
 
   @override

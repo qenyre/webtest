@@ -16,10 +16,10 @@ class AppLocalizationsKy extends AppLocalizations {
   String get appSubtitle => 'Дубалар жыйнагы';
 
   @override
-  String get navHome => 'Башкы';
+  String get navContents => 'Мазмуну';
 
   @override
-  String get navSearch => 'Издөө';
+  String get contentsTitle => 'Мазмуну';
 
   @override
   String get navFavorites => 'Тандалмалар';
@@ -28,13 +28,7 @@ class AppLocalizationsKy extends AppLocalizations {
   String get navSettings => 'Жөндөөлөр';
 
   @override
-  String get sectionsTitle => 'Бөлүмдөр';
-
-  @override
   String get allDuas => 'Бардык дубалар';
-
-  @override
-  String get duaOfTheDay => 'Күндүн дубасы';
 
   @override
   String get continueReading => 'Окууну улантуу';
@@ -129,9 +123,6 @@ class AppLocalizationsKy extends AppLocalizations {
   String get translationFontSize => 'Котормонун тамга өлчөмү';
 
   @override
-  String get showTransliteration => 'Транскрипцияны көрсөтүү';
-
-  @override
   String get keepScreenOn => 'Окуп жатканда экран өчпөсүн';
 
   @override
@@ -175,20 +166,25 @@ class AppLocalizationsKy extends AppLocalizations {
   String get actionPause => 'Токтотуу';
 
   @override
-  String get labelArabic => 'Арабча тексти';
-
-  @override
-  String get labelTransliteration => 'Транскрипциясы';
-
-  @override
-  String get labelTranslation => 'Котормосу';
-
-  @override
   String get labelSource => 'Булагы';
 
   @override
   String duaNumber(int number) {
     return '№ $number';
+  }
+
+  @override
+  String get tabArabic => 'Арапча';
+
+  @override
+  String get readerNext => 'Кийинки';
+
+  @override
+  String get readerPrevious => 'Мурунку';
+
+  @override
+  String readerPosition(int position, int total) {
+    return '$position / $total';
   }
 
   @override

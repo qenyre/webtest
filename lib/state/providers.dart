@@ -51,7 +51,6 @@ class _Keys {
   static const String theme = 'settings.theme';
   static const String arabicFontSize = 'settings.arabicFontSize';
   static const String translationFontSize = 'settings.translationFontSize';
-  static const String showTransliteration = 'settings.showTransliteration';
   static const String keepScreenOn = 'settings.keepScreenOn';
   static const String favorites = 'favorites.ids';
   static const String lastRead = 'reading.lastDuaId';
@@ -78,7 +77,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
           AppSettings.defaultArabicFontSize,
       translationFontSize: prefs.getDouble(_Keys.translationFontSize) ??
           AppSettings.defaultTranslationFontSize,
-      showTransliteration: prefs.getBool(_Keys.showTransliteration) ?? true,
       keepScreenOn: prefs.getBool(_Keys.keepScreenOn) ?? false,
     );
   }
@@ -123,11 +121,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
     await _prefs.setDouble(_Keys.translationFontSize, clamped);
   }
 
-  Future<void> setShowTransliteration(bool value) async {
-    state = state.copyWith(showTransliteration: value);
-    await _prefs.setBool(_Keys.showTransliteration, value);
-  }
-
   Future<void> setKeepScreenOn(bool value) async {
     state = state.copyWith(keepScreenOn: value);
     await _prefs.setBool(_Keys.keepScreenOn, value);
@@ -137,7 +130,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
     state = state.copyWith(
       arabicFontSize: AppSettings.defaultArabicFontSize,
       translationFontSize: AppSettings.defaultTranslationFontSize,
-      showTransliteration: true,
     );
     await _prefs.setDouble(
       _Keys.arabicFontSize,
@@ -147,7 +139,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
       _Keys.translationFontSize,
       AppSettings.defaultTranslationFontSize,
     );
-    await _prefs.setBool(_Keys.showTransliteration, true);
   }
 }
 

@@ -7,8 +7,8 @@ import '../state/app_settings.dart';
 import '../state/providers.dart';
 import 'arabic_text.dart';
 
-/// Quick reading controls reachable from the dua screen: text sizes,
-/// transliteration toggle and translation language.
+/// Quick reading controls reachable from the "Aa" button of the reader:
+/// text sizes and translation language.
 class ReadingSettingsSheet extends ConsumerWidget {
   const ReadingSettingsSheet({super.key});
 
@@ -81,12 +81,6 @@ class ReadingSettingsSheet extends ConsumerWidget {
               min: AppSettings.minTranslationFontSize,
               max: AppSettings.maxTranslationFontSize,
               onChanged: notifier.setTranslationFontSize,
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: settings.showTransliteration,
-              onChanged: notifier.setShowTransliteration,
-              title: Text(l10n.showTransliteration),
             ),
             const SizedBox(height: 8),
             Text(

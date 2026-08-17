@@ -10,7 +10,6 @@ class AppSettings {
     this.themeChoice = AppThemeChoice.system,
     this.arabicFontSize = defaultArabicFontSize,
     this.translationFontSize = defaultTranslationFontSize,
-    this.showTransliteration = true,
     this.keepScreenOn = false,
   });
 
@@ -20,7 +19,6 @@ class AppSettings {
   final AppThemeChoice themeChoice;
   final double arabicFontSize;
   final double translationFontSize;
-  final bool showTransliteration;
   final bool keepScreenOn;
 
   static const double minArabicFontSize = 20;
@@ -40,7 +38,6 @@ class AppSettings {
     AppThemeChoice? themeChoice,
     double? arabicFontSize,
     double? translationFontSize,
-    bool? showTransliteration,
     bool? keepScreenOn,
   }) {
     return AppSettings(
@@ -51,7 +48,6 @@ class AppSettings {
       themeChoice: themeChoice ?? this.themeChoice,
       arabicFontSize: arabicFontSize ?? this.arabicFontSize,
       translationFontSize: translationFontSize ?? this.translationFontSize,
-      showTransliteration: showTransliteration ?? this.showTransliteration,
       keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     );
   }
@@ -64,7 +60,6 @@ class AppSettings {
       other.themeChoice == themeChoice &&
       other.arabicFontSize == arabicFontSize &&
       other.translationFontSize == translationFontSize &&
-      other.showTransliteration == showTransliteration &&
       other.keepScreenOn == keepScreenOn;
 
   @override
@@ -74,7 +69,6 @@ class AppSettings {
         themeChoice,
         arabicFontSize,
         translationFontSize,
-        showTransliteration,
         keepScreenOn,
       );
 }

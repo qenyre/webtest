@@ -12,20 +12,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 late final ContentBundle _bundle;
 
-/// Builds the app against the real bundled content, loaded once up front.
+/// Pumps the app against the real bundled content, loaded once up front.
 ///
 /// The asset is read in [setUpAll] rather than through the provider so that
-/// `pumpAndSettle` never has to wait on real file I/O.
-Future<Widget> _buildApp({Map<String, Object> prefs = const {}}) async {
+/// `pumpAndSettle` never has to wait on real file I/O. [locale] stands in for
+/// the phone's system language; the interface follows it unless a language was
+/// picked in the settings.
+Future<void> _pumpApp(
+  WidgetTester tester, {
+  Map<String, Object> prefs = const {},
+  String locale = 'ky',
+}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final instance = await SharedPreferences.getInstance();
-  return ProviderScope(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(instance),
-      contentProvider.overrideWith((Ref ref) => _bundle),
-    ],
-    child: const KulubudDariaApp(),
+  tester.platformDispatcher.localesTestValue = <Locale>[Locale(locale)];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(instance),
+        contentProvider.overrideWith((Ref ref) => _bundle),
+      ],
+      child: const KulubudDariaApp(),
+    ),
   );
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -36,27 +47,29 @@ void main() {
     _bundle = ContentBundle.fromJson(json.decode(raw) as Map<String, dynamic>);
   });
 
-  testWidgets('home lists the sections of the bundled content', (
+  /// Contents -> first section -> its first-listed entry.
+  Future<void> openFirstDua(WidgetTester tester, String section, String entry) async {
+    await tester.tap(find.text(section));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(entry));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the contents screen lists the sections', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
+    await _pumpApp(tester);
 
     expect(find.text('Курандагы дубалар'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Эртең мененки жана кечки зикирлер'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
     expect(find.text('Эртең мененки жана кечки зикирлер'), findsOneWidget);
   });
 
-  testWidgets('tapping a section opens its list of duas', (
+  testWidgets('a section folds open to reveal its entries', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
+    await _pumpApp(tester);
+
+    expect(find.text('Илимдин көбөйүшү үчүн'), findsNothing);
 
     await tester.tap(find.text('Курандагы дубалар'));
     await tester.pumpAndSettle();
@@ -64,86 +77,94 @@ void main() {
     expect(find.text('Илимдин көбөйүшү үчүн'), findsOneWidget);
   });
 
-  testWidgets('search matches a translation', (WidgetTester tester) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byIcon(Icons.search_outlined));
-    await tester.pumpAndSettle();
+  testWidgets('search from the contents screen matches a translation', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(tester);
 
     await tester.enterText(find.byType(TextField), 'илимимди');
     await tester.pumpAndSettle();
 
     expect(find.text('Илимдин көбөйүшү үчүн'), findsOneWidget);
+    // The rest of the contents is replaced by the results.
+    expect(find.text('Эртең мененки жана кечки зикирлер'), findsNothing);
+  });
+
+  testWidgets('the reader opens on the Arabic tab and switches to the translation', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(tester);
+    await openFirstDua(tester, 'Курандагы дубалар', 'Илимдин көбөйүшү үчүн');
+
+    expect(find.text('رَبِّ زِدْنِي عِلْمًا'), findsOneWidget);
+    expect(find.text('Оо, Раббим! Менин илимимди арттыр.'), findsNothing);
+
+    await tester.tap(find.text('Кыргызча'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Оо, Раббим! Менин илимимди арттыр.'), findsOneWidget);
+    expect(find.textContaining('20:114'), findsOneWidget);
+  });
+
+  testWidgets('the pager walks to the next entry of the section', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(tester);
+    await openFirstDua(tester, 'Курандагы дубалар', 'Илимдин көбөйүшү үчүн');
+
+    expect(find.text('4 / 6'), findsOneWidget);
+
+    await tester.tap(find.text('Кийинки'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('5 / 6'), findsOneWidget);
+    expect(find.text('Үй-бүлө жана урпактар үчүн'), findsOneWidget);
+  });
+
+  testWidgets('the pager stops at both ends of the list', (
+    WidgetTester tester,
+  ) async {
+    await _pumpApp(tester);
+    await openFirstDua(
+      tester,
+      'Эртең мененки жана кечки зикирлер',
+      'Таң атканда окула турган зикир',
+    );
+
+    expect(find.text('1 / 1'), findsOneWidget);
+    expect(
+      tester.widget<TextButton>(
+        find.ancestor(
+          of: find.text('Кийинки'),
+          matching: find.byType(TextButton),
+        ),
+      ).onPressed,
+      isNull,
+    );
   });
 
   testWidgets('the interface language setting switches the UI to Russian', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      await _buildApp(prefs: <String, Object>{'settings.interfaceLanguage': 'ru'}),
-    );
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, prefs: <String, Object>{'settings.interfaceLanguage': 'ru'});
 
-    expect(find.text('Разделы'), findsOneWidget);
+    expect(find.text('Содержание'), findsWidgets);
   });
 
   testWidgets('Arabic interface renders right-to-left', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      await _buildApp(prefs: <String, Object>{'settings.interfaceLanguage': 'ar'}),
-    );
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, prefs: <String, Object>{'settings.interfaceLanguage': 'ar'});
 
     final BuildContext context = tester.element(find.byType(Scaffold).first);
     expect(Directionality.of(context), TextDirection.rtl);
-    expect(AppLocalizations.of(context).navSearch, 'البحث');
+    expect(AppLocalizations.of(context).navContents, 'المحتويات');
   });
 
-  testWidgets('opening a dua shows Arabic, transliteration and translation', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Курандагы дубалар'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Илимдин көбөйүшү үчүн'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('رَبِّ زِدْنِي عِلْمًا'), findsOneWidget);
-    expect(find.text('Рабби зидни илма.'), findsOneWidget);
-    expect(find.text('Оо, Раббим! Менин илимимди арттыр.'), findsOneWidget);
-    expect(find.textContaining('20:114'), findsOneWidget);
-  });
-
-  testWidgets('swiping moves to the next dua of the section', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Курандагы дубалар'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Илимдин көбөйүшү үчүн'));
-    await tester.pumpAndSettle();
-
-    await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Үй-бүлө жана урпактар үчүн'), findsOneWidget);
-  });
-
-  testWidgets('favorites tab starts empty and lists a bookmarked dua', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      await _buildApp(prefs: <String, Object>{
+  testWidgets('favorites lists a bookmarked entry', (WidgetTester tester) async {
+    await _pumpApp(tester, prefs: <String, Object>{
         'favorites.ids': <String>['4'],
-      }),
-    );
-    await tester.pumpAndSettle();
+      });
 
     await tester.tap(find.byIcon(Icons.bookmark_border_rounded).last);
     await tester.pumpAndSettle();

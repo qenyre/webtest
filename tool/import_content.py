@@ -5,7 +5,7 @@
 
     number, section, section_ky, section_ar, section_ru, icon,
     title_ky, title_ar, title_ru,
-    arabic, translit_ky, translit_ru,
+    arabic,
     translation_ky, translation_ar, translation_ru,
     source, source_ky, source_ar, source_ru,
     audio_url, tags
@@ -122,7 +122,6 @@ def build(rows: list[dict[str, str]], content_source: str, is_sample: bool) -> d
                 "sectionId": section_id,
                 "titles": language_map(row, "title"),
                 "arabic": arabic,
-                "transliterations": language_map(row, "translit"),
                 "translations": translations,
                 "source": language_map(row, "source", fallback="source"),
                 "audioUrl": (row.get("audio_url") or "").strip() or None,

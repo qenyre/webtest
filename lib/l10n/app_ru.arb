@@ -1,31 +1,23 @@
 {
   "@@locale": "ru",
-
   "appTitle": "Кулюбу-д-Дария",
   "appSubtitle": "Сборник молитв-дуа",
-
-  "navHome": "Главная",
-  "navSearch": "Поиск",
+  "navContents": "Содержание",
+  "contentsTitle": "Содержание",
   "navFavorites": "Избранное",
   "navSettings": "Настройки",
-
-  "sectionsTitle": "Разделы",
   "allDuas": "Все дуа",
-  "duaOfTheDay": "Дуа дня",
   "continueReading": "Продолжить чтение",
   "duaCount": "{count, plural, =0{Нет дуа} one{{count} дуа} few{{count} дуа} many{{count} дуа} other{{count} дуа}}",
-
   "searchHint": "Поиск по тексту и переводу",
   "searchPrompt": "Введите хотя бы два символа",
   "searchEmpty": "По запросу «{query}» ничего не найдено",
   "searchResults": "{count, plural, one{{count} результат} few{{count} результата} many{{count} результатов} other{{count} результата}}",
-
   "favoritesTitle": "Избранное",
   "favoritesEmpty": "Вы пока ничего не сохранили",
   "favoritesEmptyHint": "Нажмите на закладку у дуа, чтобы сохранить её здесь",
   "addedToFavorites": "Добавлено в избранное",
   "removedFromFavorites": "Удалено из избранного",
-
   "settingsTitle": "Настройки",
   "settingsLanguageGroup": "Язык",
   "settingsAppLanguage": "Язык приложения",
@@ -39,16 +31,13 @@
   "settingsReadingGroup": "Чтение",
   "arabicFontSize": "Размер арабского текста",
   "translationFontSize": "Размер текста перевода",
-  "showTransliteration": "Показывать транскрипцию",
   "keepScreenOn": "Не гасить экран при чтении",
   "settingsAboutGroup": "О приложении",
   "aboutVersion": "Версия",
   "aboutContentSource": "Источник текстов",
   "resetToDefaults": "Сбросить настройки",
-
   "readingSettings": "Настройки чтения",
   "sampleDataBanner": "Демонстрационные данные. Замените assets/data/duas.json финальными текстами.",
-
   "actionShare": "Поделиться",
   "actionCopy": "Копировать",
   "actionCopied": "Скопировано",
@@ -56,19 +45,17 @@
   "actionUnfavorite": "Убрать из избранного",
   "actionPlay": "Воспроизвести",
   "actionPause": "Пауза",
-
-  "labelArabic": "Арабский текст",
-  "labelTransliteration": "Транскрипция",
-  "labelTranslation": "Перевод",
   "labelSource": "Источник",
   "duaNumber": "№ {number}",
-
+  "tabArabic": "Арабский",
+  "readerNext": "Следующая",
+  "readerPrevious": "Предыдущая",
+  "readerPosition": "{position} / {total}",
   "languageKyrgyz": "Кыргызский",
   "languageArabic": "Арабский",
   "languageRussian": "Русский",
   "languageEnglish": "Английский",
   "languageSystem": "Язык системы",
-
   "emptyContentTitle": "Текстов пока нет",
   "emptyContentBody": "Тексты ещё не добавлены в приложение. Как только файл assets/data/duas.json будет заполнен, всё появится здесь автоматически.",
   "translationMissing": "Перевода на этот язык пока нет",

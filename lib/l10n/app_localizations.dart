@@ -114,17 +114,17 @@ abstract class AppLocalizations {
   /// **'Collection of supplications'**
   String get appSubtitle;
 
-  /// No description provided for @navHome.
+  /// No description provided for @navContents.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
-  String get navHome;
+  /// **'Contents'**
+  String get navContents;
 
-  /// No description provided for @navSearch.
+  /// No description provided for @contentsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search'**
-  String get navSearch;
+  /// **'Contents'**
+  String get contentsTitle;
 
   /// No description provided for @navFavorites.
   ///
@@ -138,23 +138,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
-  /// No description provided for @sectionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sections'**
-  String get sectionsTitle;
-
   /// No description provided for @allDuas.
   ///
   /// In en, this message translates to:
   /// **'All supplications'**
   String get allDuas;
-
-  /// No description provided for @duaOfTheDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Supplication of the day'**
-  String get duaOfTheDay;
 
   /// No description provided for @continueReading.
   ///
@@ -300,12 +288,6 @@ abstract class AppLocalizations {
   /// **'Translation text size'**
   String get translationFontSize;
 
-  /// No description provided for @showTransliteration.
-  ///
-  /// In en, this message translates to:
-  /// **'Show transliteration'**
-  String get showTransliteration;
-
   /// No description provided for @keepScreenOn.
   ///
   /// In en, this message translates to:
@@ -390,24 +372,6 @@ abstract class AppLocalizations {
   /// **'Pause'**
   String get actionPause;
 
-  /// No description provided for @labelArabic.
-  ///
-  /// In en, this message translates to:
-  /// **'Arabic text'**
-  String get labelArabic;
-
-  /// No description provided for @labelTransliteration.
-  ///
-  /// In en, this message translates to:
-  /// **'Transliteration'**
-  String get labelTransliteration;
-
-  /// No description provided for @labelTranslation.
-  ///
-  /// In en, this message translates to:
-  /// **'Translation'**
-  String get labelTranslation;
-
   /// No description provided for @labelSource.
   ///
   /// In en, this message translates to:
@@ -419,6 +383,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No. {number}'**
   String duaNumber(int number);
+
+  /// No description provided for @tabArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get tabArabic;
+
+  /// No description provided for @readerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get readerNext;
+
+  /// No description provided for @readerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get readerPrevious;
+
+  /// No description provided for @readerPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} / {total}'**
+  String readerPosition(int position, int total);
 
   /// No description provided for @languageKyrgyz.
   ///

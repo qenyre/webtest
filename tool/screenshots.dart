@@ -100,72 +100,81 @@ void main() {
     );
   }
 
-  testWidgets('01 home', (WidgetTester tester) async {
+  testWidgets('01 contents', (WidgetTester tester) async {
     await open(tester);
-    await shoot(tester, '01-home-ky');
+    await shoot(tester, '01-contents-ky');
   });
 
-  testWidgets('02 section list', (WidgetTester tester) async {
+  testWidgets('02 contents expanded', (WidgetTester tester) async {
     await open(tester);
     await tester.tap(find.text('Курандагы дубалар'));
     await tester.pumpAndSettle();
-    await shoot(tester, '02-section-ky');
+    await shoot(tester, '02-contents-expanded-ky');
   });
 
-  testWidgets('03 reader', (WidgetTester tester) async {
+  testWidgets('03 reader, Arabic tab', (WidgetTester tester) async {
     await open(tester);
-    await tester.tap(find.text('Курандагы дубалар'));
+    await tester.tap(find.text('Пайгамбарыбыздын (с.а.в.) дубалары'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Үй-бүлө жана урпактар үчүн'));
+    await tester.tap(find.text('Сейидул-истигфар'));
     await tester.pumpAndSettle();
-    await shoot(tester, '03-reader-ky');
+    await shoot(tester, '03-reader-arabic-ky');
   });
 
-  testWidgets('04 reading settings sheet', (WidgetTester tester) async {
+  testWidgets('04 reader, translation tab', (WidgetTester tester) async {
     await open(tester);
-    await tester.tap(find.text('Курандагы дубалар'));
+    await tester.tap(find.text('Пайгамбарыбыздын (с.а.в.) дубалары'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Үй-бүлө жана урпактар үчүн'));
+    await tester.tap(find.text('Сейидул-истигфар'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.format_size_rounded));
+    await tester.tap(find.text('Кыргызча'));
     await tester.pumpAndSettle();
-    await shoot(tester, '04-reading-settings-ky');
+    await shoot(tester, '04-reader-translation-ky');
   });
 
   testWidgets('05 reader in sepia', (WidgetTester tester) async {
     await open(tester, prefs: <String, Object>{'settings.theme': 'sepia'});
-    await tester.tap(find.text('Пайгамбарыбыздын (с.а.в.) дубалары'));
+    await tester.tap(find.text('Курандагы дубалар'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Сейидул-истигфар'));
+    await tester.tap(find.text('Үй-бүлө жана урпактар үчүн'));
     await tester.pumpAndSettle();
     await shoot(tester, '05-reader-sepia-ky');
   });
 
   testWidgets('06 search', (WidgetTester tester) async {
     await open(tester);
-    await tester.tap(find.byIcon(Icons.search_outlined));
-    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'рабб');
     await tester.pumpAndSettle();
     await shoot(tester, '06-search-ky');
   });
 
-  testWidgets('07 settings', (WidgetTester tester) async {
+  testWidgets('07 reading settings', (WidgetTester tester) async {
+    await open(tester);
+    await tester.tap(find.text('Курандагы дубалар'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Үй-бүлө жана урпактар үчүн'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aa'));
+    await tester.pumpAndSettle();
+    await shoot(tester, '07-reading-settings-ky');
+  });
+
+  testWidgets('08 settings', (WidgetTester tester) async {
     await open(tester);
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
-    await shoot(tester, '07-settings-ky');
+    await shoot(tester, '08-settings-ky');
   });
 
-  testWidgets('08 home in Arabic, dark', (WidgetTester tester) async {
+  testWidgets('09 contents in Arabic, dark', (WidgetTester tester) async {
     await open(tester, prefs: <String, Object>{
       'settings.interfaceLanguage': 'ar',
       'settings.theme': 'dark',
     });
-    await shoot(tester, '08-home-ar-dark');
+    await shoot(tester, '09-contents-ar-dark');
   });
 
-  testWidgets('09 reader in Arabic, dark', (WidgetTester tester) async {
+  testWidgets('10 reader in Arabic, dark', (WidgetTester tester) async {
     await open(tester, prefs: <String, Object>{
       'settings.interfaceLanguage': 'ar',
       'settings.translationLanguage': 'ar',
@@ -175,18 +184,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('دعاء خيري الدنيا والآخرة'));
     await tester.pumpAndSettle();
-    await shoot(tester, '09-reader-ar-dark');
-  });
-
-  testWidgets('10 reader in Russian', (WidgetTester tester) async {
-    await open(tester, prefs: <String, Object>{
-      'settings.interfaceLanguage': 'ru',
-      'settings.translationLanguage': 'ru',
-    });
-    await tester.tap(find.text('Дуа из Корана'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('О приумножении знаний'));
-    await tester.pumpAndSettle();
-    await shoot(tester, '10-reader-ru');
+    await shoot(tester, '10-reader-ar-dark');
   });
 }

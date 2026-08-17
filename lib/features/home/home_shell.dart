@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../contents/contents_tab.dart';
 import '../favorites/favorites_tab.dart';
-import '../search/search_tab.dart';
 import '../settings/settings_tab.dart';
-import 'home_tab.dart';
 
-/// Bottom-navigation shell holding the four top-level tabs.
+/// Bottom-navigation shell: contents, favorites, settings.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -25,8 +24,7 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: const <Widget>[
-          HomeTab(),
-          SearchTab(),
+          ContentsTab(),
           FavoritesTab(),
           SettingsTab(),
         ],
@@ -36,14 +34,9 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (int index) => setState(() => _index = index),
         destinations: <NavigationDestination>[
           NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.search_outlined),
-            selectedIcon: const Icon(Icons.search_rounded),
-            label: l10n.navSearch,
+            icon: const Icon(Icons.list_alt_outlined),
+            selectedIcon: const Icon(Icons.list_alt_rounded),
+            label: l10n.navContents,
           ),
           NavigationDestination(
             icon: const Icon(Icons.bookmark_border_rounded),

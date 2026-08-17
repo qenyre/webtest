@@ -7,16 +7,20 @@ import '../data/models/dua.dart';
 import '../l10n/app_localizations.dart';
 import '../state/providers.dart';
 
-/// One row in a section, search result or favorites list.
+/// One row of the table of contents, a search result or a favorite.
 class DuaListTile extends ConsumerWidget {
   const DuaListTile({
     super.key,
     required this.dua,
     required this.onTap,
+    this.compact = false,
   });
 
   final Dua dua;
   final VoidCallback onTap;
+
+  /// Table-of-contents mode: number and title only, no translation preview.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,8 +30,7 @@ class DuaListTile extends ConsumerWidget {
     final isFavorite = ref.watch(favoritesProvider).contains(dua.id);
 
     final title = dua.title(language);
-    final translation = dua.translation(language);
-    final subtitle = translation ?? dua.transliteration(language);
+    final subtitle = compact ? null : dua.translation(language);
 
     return ListTile(
       onTap: onTap,

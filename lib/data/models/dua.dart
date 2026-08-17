@@ -1,8 +1,8 @@
 import '../../core/app_language.dart';
 import '../../core/text_utils.dart';
 
-/// One supplication: the Arabic original plus per-language transliterations,
-/// translations and source notes.
+/// One entry of the collection: the Arabic original plus per-language
+/// titles, translations and source notes.
 class Dua {
   Dua({
     required this.id,
@@ -10,7 +10,6 @@ class Dua {
     required this.sectionId,
     required this.arabic,
     required this.titles,
-    required this.transliterations,
     required this.translations,
     required this.sources,
     required this.tags,
@@ -19,7 +18,6 @@ class Dua {
           <String>[
             arabic,
             ...titles.values,
-            ...transliterations.values,
             ...translations.values,
           ].join(' '),
         );
@@ -33,9 +31,6 @@ class Dua {
 
   /// Language code -> short title.
   final Map<String, String> titles;
-
-  /// Language code -> Latin/Cyrillic transliteration of the Arabic text.
-  final Map<String, String> transliterations;
 
   /// Language code -> translation.
   final Map<String, String> translations;
@@ -80,9 +75,6 @@ class Dua {
     return value;
   }
 
-  String? transliteration(AppLanguage language) =>
-      _resolve(transliterations, language);
-
   String? source(AppLanguage language) => _resolve(sources, language);
 
   /// Display title, falling back to the numbering when no title was supplied.
@@ -125,7 +117,6 @@ class Dua {
       sectionId: '${json['sectionId'] ?? fallbackSectionId ?? ''}',
       arabic: '${json['arabic'] ?? ''}'.trim(),
       titles: _stringMap(json['titles']),
-      transliterations: _stringMap(json['transliterations']),
       translations: _stringMap(json['translations']),
       sources: _flexibleMap(json['source'] ?? json['sources']),
       tags: (json['tags'] as List<dynamic>? ?? const <dynamic>[])
@@ -144,12 +135,6 @@ class Dua {
     if (arabic.isNotEmpty) {
       if (buffer.isNotEmpty) buffer.writeln();
       buffer.writeln(arabic);
-    }
-    final translit = transliteration(language);
-    if (translit != null) {
-      buffer
-        ..writeln()
-        ..writeln(translit);
     }
     final translated = translation(language);
     if (translated != null) {

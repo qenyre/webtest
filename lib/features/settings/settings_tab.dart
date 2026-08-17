@@ -89,12 +89,6 @@ class SettingsTab extends ConsumerWidget {
             onTap: () => ReadingSettingsSheet.show(context),
           ),
           SwitchListTile.adaptive(
-            secondary: const Icon(Icons.abc_rounded),
-            value: settings.showTransliteration,
-            onChanged: notifier.setShowTransliteration,
-            title: Text(l10n.showTransliteration),
-          ),
-          SwitchListTile.adaptive(
             secondary: const Icon(Icons.screen_lock_portrait_rounded),
             value: settings.keepScreenOn,
             onChanged: notifier.setKeepScreenOn,

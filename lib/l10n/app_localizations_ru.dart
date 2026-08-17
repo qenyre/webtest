@@ -16,10 +16,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appSubtitle => 'Сборник молитв-дуа';
 
   @override
-  String get navHome => 'Главная';
+  String get navContents => 'Содержание';
 
   @override
-  String get navSearch => 'Поиск';
+  String get contentsTitle => 'Содержание';
 
   @override
   String get navFavorites => 'Избранное';
@@ -28,13 +28,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navSettings => 'Настройки';
 
   @override
-  String get sectionsTitle => 'Разделы';
-
-  @override
   String get allDuas => 'Все дуа';
-
-  @override
-  String get duaOfTheDay => 'Дуа дня';
 
   @override
   String get continueReading => 'Продолжить чтение';
@@ -133,9 +127,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get translationFontSize => 'Размер текста перевода';
 
   @override
-  String get showTransliteration => 'Показывать транскрипцию';
-
-  @override
   String get keepScreenOn => 'Не гасить экран при чтении';
 
   @override
@@ -179,20 +170,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionPause => 'Пауза';
 
   @override
-  String get labelArabic => 'Арабский текст';
-
-  @override
-  String get labelTransliteration => 'Транскрипция';
-
-  @override
-  String get labelTranslation => 'Перевод';
-
-  @override
   String get labelSource => 'Источник';
 
   @override
   String duaNumber(int number) {
     return '№ $number';
+  }
+
+  @override
+  String get tabArabic => 'Арабский';
+
+  @override
+  String get readerNext => 'Следующая';
+
+  @override
+  String get readerPrevious => 'Предыдущая';
+
+  @override
+  String readerPosition(int position, int total) {
+    return '$position / $total';
   }
 
   @override
