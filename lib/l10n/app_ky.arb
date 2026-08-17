@@ -1,0 +1,78 @@
+{
+  "@@locale": "ky",
+
+  "appTitle": "Кулубуд-Дария",
+  "appSubtitle": "Дубалар жыйнагы",
+
+  "navHome": "Башкы",
+  "navSearch": "Издөө",
+  "navFavorites": "Тандалмалар",
+  "navSettings": "Жөндөөлөр",
+
+  "sectionsTitle": "Бөлүмдөр",
+  "allDuas": "Бардык дубалар",
+  "duaOfTheDay": "Күндүн дубасы",
+  "continueReading": "Окууну улантуу",
+  "duaCount": "{count, plural, =0{Дуба жок} =1{1 дуба} other{{count} дуба}}",
+
+  "searchHint": "Текст жана котормодон издөө",
+  "searchPrompt": "Кеминде эки белги жазыңыз",
+  "searchEmpty": "«{query}» боюнча эч нерсе табылган жок",
+  "searchResults": "{count, plural, =1{1 натыйжа} other{{count} натыйжа}}",
+
+  "favoritesTitle": "Тандалмалар",
+  "favoritesEmpty": "Азырынча сакталган дуба жок",
+  "favoritesEmptyHint": "Дубанын жанындагы кыстарма белгисин басып, ушул жерге сактап коюңуз",
+  "addedToFavorites": "Тандалмаларга сакталды",
+  "removedFromFavorites": "Тандалмалардан алынды",
+
+  "settingsTitle": "Жөндөөлөр",
+  "settingsLanguageGroup": "Тил",
+  "settingsAppLanguage": "Колдонмонун тили",
+  "settingsTranslationLanguage": "Котормонун тили",
+  "settingsAppearanceGroup": "Көрүнүшү",
+  "settingsTheme": "Тема",
+  "themeSystem": "Тутум боюнча",
+  "themeLight": "Жарык",
+  "themeDark": "Караңгы",
+  "themeSepia": "Сепия",
+  "settingsReadingGroup": "Окуу",
+  "arabicFontSize": "Араб текстинин өлчөмү",
+  "translationFontSize": "Котормонун тамга өлчөмү",
+  "showTransliteration": "Транскрипцияны көрсөтүү",
+  "keepScreenOn": "Окуп жатканда экран өчпөсүн",
+  "settingsAboutGroup": "Колдонмо жөнүндө",
+  "aboutVersion": "Версия",
+  "aboutContentSource": "Тексттердин булагы",
+  "resetToDefaults": "Демейки абалга кайтаруу",
+
+  "readingSettings": "Окуу жөндөөлөрү",
+  "sampleDataBanner": "Үлгү маалымат. assets/data/duas.json файлын түпнуска тексттер менен алмаштырыңыз.",
+
+  "actionShare": "Бөлүшүү",
+  "actionCopy": "Көчүрүү",
+  "actionCopied": "Көчүрүлдү",
+  "actionFavorite": "Сактоо",
+  "actionUnfavorite": "Тандалмалардан алуу",
+  "actionPlay": "Ойнотуу",
+  "actionPause": "Токтотуу",
+
+  "labelArabic": "Арабча тексти",
+  "labelTransliteration": "Транскрипциясы",
+  "labelTranslation": "Котормосу",
+  "labelSource": "Булагы",
+  "duaNumber": "№ {number}",
+
+  "languageKyrgyz": "Кыргызча",
+  "languageArabic": "Арабча",
+  "languageRussian": "Орусча",
+  "languageEnglish": "Англисче",
+  "languageSystem": "Тутумдун тили",
+
+  "emptyContentTitle": "Азырынча текст жок",
+  "emptyContentBody": "Тексттер колдонмого дагы кошула элек. assets/data/duas.json толтурулгандан кийин баары бул жерде автоматтык түрдө чыгат.",
+  "translationMissing": "Бул тилге котормо азырынча жок",
+  "audioUnavailable": "Аудиону ойнотуу мүмкүн болбоду",
+  "errorTitle": "Ката кетти",
+  "retry": "Кайра аракет кылуу"
+}

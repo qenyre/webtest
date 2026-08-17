@@ -1,0 +1,98 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Kulubu'd-Daria",
+  "appSubtitle": "Collection of supplications",
+
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navFavorites": "Favorites",
+  "navSettings": "Settings",
+
+  "sectionsTitle": "Sections",
+  "allDuas": "All supplications",
+  "duaOfTheDay": "Supplication of the day",
+  "continueReading": "Continue reading",
+  "duaCount": "{count, plural, =0{No supplications} =1{1 supplication} other{{count} supplications}}",
+  "@duaCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "searchHint": "Search in text and translation",
+  "searchPrompt": "Type at least two characters",
+  "searchEmpty": "Nothing found for \"{query}\"",
+  "@searchEmpty": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "searchResults": "{count, plural, =1{1 result} other{{count} results}}",
+  "@searchResults": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "You have not saved any supplication yet",
+  "favoritesEmptyHint": "Tap the bookmark icon on a supplication to save it here",
+  "addedToFavorites": "Saved to favorites",
+  "removedFromFavorites": "Removed from favorites",
+
+  "settingsTitle": "Settings",
+  "settingsLanguageGroup": "Language",
+  "settingsAppLanguage": "App language",
+  "settingsTranslationLanguage": "Translation language",
+  "settingsAppearanceGroup": "Appearance",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSepia": "Sepia",
+  "settingsReadingGroup": "Reading",
+  "arabicFontSize": "Arabic text size",
+  "translationFontSize": "Translation text size",
+  "showTransliteration": "Show transliteration",
+  "keepScreenOn": "Keep screen awake while reading",
+  "settingsAboutGroup": "About",
+  "aboutVersion": "Version",
+  "aboutContentSource": "Content source",
+  "resetToDefaults": "Reset to defaults",
+
+  "readingSettings": "Reading settings",
+  "sampleDataBanner": "Sample content. Replace assets/data/duas.json with the final texts.",
+
+  "actionShare": "Share",
+  "actionCopy": "Copy",
+  "actionCopied": "Copied",
+  "actionFavorite": "Save",
+  "actionUnfavorite": "Remove from favorites",
+  "actionPlay": "Play",
+  "actionPause": "Pause",
+
+  "labelArabic": "Arabic text",
+  "labelTransliteration": "Transliteration",
+  "labelTranslation": "Translation",
+  "labelSource": "Source",
+  "duaNumber": "No. {number}",
+  "@duaNumber": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+
+  "languageKyrgyz": "Kyrgyz",
+  "languageArabic": "Arabic",
+  "languageRussian": "Russian",
+  "languageEnglish": "English",
+  "languageSystem": "System language",
+
+  "emptyContentTitle": "No content yet",
+  "emptyContentBody": "The texts have not been added to the app yet. As soon as assets/data/duas.json is filled in, everything appears here automatically.",
+  "translationMissing": "There is no translation into this language yet",
+  "audioUnavailable": "Audio could not be played",
+  "errorTitle": "Something went wrong",
+  "retry": "Retry"
+}

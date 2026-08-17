@@ -1,0 +1,78 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "القلوب الضارعة",
+  "appSubtitle": "مجموعة من الأدعية",
+
+  "navHome": "الرئيسية",
+  "navSearch": "البحث",
+  "navFavorites": "المفضلة",
+  "navSettings": "الإعدادات",
+
+  "sectionsTitle": "الأقسام",
+  "allDuas": "جميع الأدعية",
+  "duaOfTheDay": "دعاء اليوم",
+  "continueReading": "متابعة القراءة",
+  "duaCount": "{count, plural, =0{لا توجد أدعية} =1{دعاء واحد} =2{دعاءان} few{{count} أدعية} many{{count} دعاءً} other{{count} دعاء}}",
+
+  "searchHint": "ابحث في النص والترجمة",
+  "searchPrompt": "اكتب حرفين على الأقل",
+  "searchEmpty": "لا توجد نتائج لـ «{query}»",
+  "searchResults": "{count, plural, =1{نتيجة واحدة} =2{نتيجتان} few{{count} نتائج} many{{count} نتيجة} other{{count} نتيجة}}",
+
+  "favoritesTitle": "المفضلة",
+  "favoritesEmpty": "لم تحفظ أي دعاء بعد",
+  "favoritesEmptyHint": "اضغط على أيقونة الحفظ في الدعاء ليظهر هنا",
+  "addedToFavorites": "تمت الإضافة إلى المفضلة",
+  "removedFromFavorites": "تمت الإزالة من المفضلة",
+
+  "settingsTitle": "الإعدادات",
+  "settingsLanguageGroup": "اللغة",
+  "settingsAppLanguage": "لغة التطبيق",
+  "settingsTranslationLanguage": "لغة الترجمة",
+  "settingsAppearanceGroup": "المظهر",
+  "settingsTheme": "السمة",
+  "themeSystem": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSepia": "بنّي فاتح",
+  "settingsReadingGroup": "القراءة",
+  "arabicFontSize": "حجم النص العربي",
+  "translationFontSize": "حجم نص الترجمة",
+  "showTransliteration": "إظهار النقحرة",
+  "keepScreenOn": "إبقاء الشاشة مضاءة أثناء القراءة",
+  "settingsAboutGroup": "حول التطبيق",
+  "aboutVersion": "الإصدار",
+  "aboutContentSource": "مصدر النصوص",
+  "resetToDefaults": "استعادة الإعدادات الافتراضية",
+
+  "readingSettings": "إعدادات القراءة",
+  "sampleDataBanner": "محتوى تجريبي. استبدل الملف assets/data/duas.json بالنصوص النهائية.",
+
+  "actionShare": "مشاركة",
+  "actionCopy": "نسخ",
+  "actionCopied": "تم النسخ",
+  "actionFavorite": "حفظ",
+  "actionUnfavorite": "إزالة من المفضلة",
+  "actionPlay": "تشغيل",
+  "actionPause": "إيقاف مؤقت",
+
+  "labelArabic": "النص العربي",
+  "labelTransliteration": "النقحرة",
+  "labelTranslation": "الترجمة",
+  "labelSource": "المصدر",
+  "duaNumber": "رقم {number}",
+
+  "languageKyrgyz": "القيرغيزية",
+  "languageArabic": "العربية",
+  "languageRussian": "الروسية",
+  "languageEnglish": "الإنجليزية",
+  "languageSystem": "لغة النظام",
+
+  "emptyContentTitle": "لا يوجد محتوى بعد",
+  "emptyContentBody": "لم تُضَف النصوص إلى التطبيق بعد. بمجرد تعبئة الملف assets/data/duas.json سيظهر كل شيء هنا تلقائيًا.",
+  "translationMissing": "لا توجد ترجمة إلى هذه اللغة بعد",
+  "audioUnavailable": "تعذّر تشغيل الملف الصوتي",
+  "errorTitle": "حدث خطأ ما",
+  "retry": "إعادة المحاولة"
+}
