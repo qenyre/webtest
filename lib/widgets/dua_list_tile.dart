@@ -37,6 +37,8 @@ class DuaListTile extends ConsumerWidget {
               title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
+              textDirection: textDirectionOf(title),
+              textAlign: TextAlign.start,
               style: theme.textTheme.titleSmall,
             )
           : Align(
@@ -51,6 +53,8 @@ class DuaListTile extends ConsumerWidget {
                 truncate(subtitle, 110),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
+                textDirection: textDirectionOf(subtitle),
+                textAlign: TextAlign.start,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

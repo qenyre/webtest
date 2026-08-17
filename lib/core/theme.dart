@@ -36,7 +36,16 @@ class AppTheme {
 
   static ThemeData _build(ColorScheme scheme) {
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
+    // Interface strings can be Arabic; not every device ships an Arabic face,
+    // so fall back to the one bundled with the app.
+    final textTheme = base.textTheme.apply(
+      fontFamilyFallback: const <String>[arabicFontFamily],
+    );
     return base.copyWith(
+      textTheme: textTheme,
+      primaryTextTheme: base.primaryTextTheme.apply(
+        fontFamilyFallback: const <String>[arabicFontFamily],
+      ),
       scaffoldBackgroundColor: scheme.surface,
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,

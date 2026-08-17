@@ -7,6 +7,23 @@
 Приложение работает полностью офлайн: тексты лежат в ассетах
 (`assets/data/duas.json`), сеть нужна только для необязательного аудио.
 
+## Как выглядит
+
+| Главная (кыргызский) | Чтение | Сепия |
+|---|---|---|
+| ![](docs/screenshots/01-home-ky.png) | ![](docs/screenshots/03-reader-ky.png) | ![](docs/screenshots/05-reader-sepia-ky.png) |
+
+| Поиск | Настройки | Арабский, тёмная тема |
+|---|---|---|
+| ![](docs/screenshots/06-search-ky.png) | ![](docs/screenshots/07-settings-ky.png) | ![](docs/screenshots/09-reader-ar-dark.png) |
+
+Скриншоты — настоящий рендер приложения, а не макеты. Пересобрать после
+изменений в интерфейсе:
+
+```bash
+flutter test tool/screenshots.dart --update-goldens
+```
+
 ## Что уже есть
 
 * **Главный экран** — разделы, «дуа дня», «продолжить чтение».

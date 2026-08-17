@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../core/app_language.dart';
+import '../../core/text_utils.dart';
 import '../../data/models/dua.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/app_settings.dart';
@@ -226,6 +227,8 @@ class _DuaPage extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               title,
+              textDirection: textDirectionOf(title),
+              textAlign: TextAlign.start,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -239,7 +242,9 @@ class _DuaPage extends StatelessWidget {
                 dua.arabic,
                 fontSize: settings.arabicFontSize,
                 selectable: true,
-                textAlign: TextAlign.justify,
+                // Not justified: Flutter cannot insert kashida, so justifying
+                // Arabic just stretches the word spacing.
+                textAlign: TextAlign.right,
               ),
             ),
           ),
@@ -253,6 +258,8 @@ class _DuaPage extends StatelessWidget {
           const SizedBox(height: 8),
           SelectableText(
             transliteration,
+            textDirection: textDirectionOf(transliteration),
+            textAlign: TextAlign.start,
             style: theme.textTheme.bodyLarge?.copyWith(
               fontSize: settings.translationFontSize,
               height: 1.6,
@@ -267,6 +274,8 @@ class _DuaPage extends StatelessWidget {
         if (translation != null)
           SelectableText(
             translation,
+            textDirection: textDirectionOf(translation),
+            textAlign: TextAlign.start,
             style: theme.textTheme.bodyLarge?.copyWith(
               fontSize: settings.translationFontSize,
               height: 1.7,
@@ -286,6 +295,8 @@ class _DuaPage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             source,
+            textDirection: textDirectionOf(source),
+            textAlign: TextAlign.start,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

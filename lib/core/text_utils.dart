@@ -1,10 +1,12 @@
-/// Helpers for comparing and searching text that mixes Arabic script with
-/// Cyrillic and Latin translations.
+/// Helpers for comparing, laying out and searching text that mixes Arabic
+/// script with Cyrillic and Latin translations.
 ///
 /// Arabic characters are written as escape sequences on purpose: literal
 /// right-to-left characters inside a character class are easy to reorder by
 /// accident when the file is edited.
 library;
+
+import 'dart:ui' show TextDirection;
 
 /// Harakat (U+064B–U+065F), superscript alef (U+0670), Quranic annotation
 /// signs (U+06D6–U+06ED) and tatweel (U+0640).
@@ -58,6 +60,29 @@ List<String> queryWords(String rawQuery) {
   final normalized = normalizeForSearch(rawQuery);
   if (normalized.isEmpty) return const <String>[];
   return normalized.split(' ').where((String w) => w.isNotEmpty).toList();
+}
+
+/// Hebrew, Arabic, Syriac, Thaana, Arabic Extended-A and the Arabic
+/// presentation forms.
+final RegExp _rtlPattern = RegExp(
+  '[\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\u0750-\u077F'
+  '\u0780-\u07BF\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]',
+);
+
+/// Latin and Cyrillic letters (Cyrillic covers the Kyrgyz letters too).
+final RegExp _ltrPattern = RegExp('[A-Za-z\u0400-\u04FF]');
+
+/// Base direction of a passage, decided by its first strong character — the
+/// same rule Unicode uses. A Cyrillic transliteration shown inside an Arabic
+/// interface has to keep its own direction, otherwise trailing punctuation
+/// jumps to the wrong side of the line.
+TextDirection textDirectionOf(String text, {TextDirection fallback = TextDirection.ltr}) {
+  final rtl = _rtlPattern.firstMatch(text)?.start;
+  final ltr = _ltrPattern.firstMatch(text)?.start;
+  if (rtl == null && ltr == null) return fallback;
+  if (rtl == null) return TextDirection.ltr;
+  if (ltr == null) return TextDirection.rtl;
+  return rtl < ltr ? TextDirection.rtl : TextDirection.ltr;
 }
 
 /// Shortens [text] to [maxLength] characters, preferring a word boundary.

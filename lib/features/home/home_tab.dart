@@ -180,25 +180,35 @@ class _HeaderBar extends StatelessWidget {
     final theme = Theme.of(context);
     return SliverAppBar(
       pinned: true,
-      expandedHeight: 132,
+      expandedHeight: 124,
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 14),
+        titlePadding: const EdgeInsetsDirectional.only(
+          start: 20,
+          end: 20,
+          bottom: 14,
+        ),
         title: Text(
           title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
           ),
         ),
+        // Sits just above the title while the bar is expanded and fades out
+        // as it collapses.
         background: Padding(
           padding: const EdgeInsetsDirectional.only(
             start: 20,
             end: 20,
-            top: 60,
+            bottom: 54,
           ),
           child: Align(
-            alignment: AlignmentDirectional.topEnd,
+            alignment: AlignmentDirectional.bottomStart,
             child: Text(
               subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -308,6 +318,8 @@ class _ShortcutCard extends ConsumerWidget {
                     truncate(preview, 140),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
+                    textDirection: textDirectionOf(preview),
+                    textAlign: TextAlign.start,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSecondaryContainer,
                     ),
